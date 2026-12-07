@@ -130,7 +130,7 @@ button.del{padding:3px 10px;font-size:13px;color:var(--red);border-color:var(--r
 <section id="loginp" class="find" hidden><h2>Connexion</h2><p>Connecte-toi avec le compte créé pour toi.</p><form class="lf" id="lf"><input id="em" type="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail" required><input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe" required><button type="submit">Se connecter</button></form><div class="msg" id="lm" role="status"></div></section>
 <nav class="tabs" id="tabs" hidden><button type="button" id="t1" class="on">Lire un E-COC</button><button type="button" id="t2">Historique</button></nav>
 <div id="readp">
-<div class="tools"><section class="find"><h2>Chercher un véhicule par VIN</h2><p>Saisis le VIN : il est copié, puis le portail officiel du ministère s’ouvre dans un nouvel onglet.</p><div class="sf"><input id="vin" type="text" maxlength="25" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Numéro de châssis (VIN)" aria-label="Numéro de châssis (VIN)"><a id="go" class="btn" href="https://certif-vehicule.transports.gouv.fr/" target="_blank" rel="noopener noreferrer">Chercher sur le portail</a></div><div class="msg" id="msg" role="status"></div><ol class="steps"><li>Saisir le VIN</li><li>Le coller sur le portail</li><li>Télécharger le XML</li><li>Le déposer ici</li></ol></section>
+<div class="tools"><section class="find"><h2>Récupérer ton E-COC</h2><p>Pour obtenir ton E-COC, va sur le portail du ministère, cherche ton véhicule avec son VIN et télécharge le fichier au format XML. Glisse-le ensuite dans la zone de dépôt.</p><a id="go" class="btn" href="https://certif-vehicule.transports.gouv.fr/" target="_blank" rel="noopener noreferrer">Ouvrir le portail du ministère</a><ol class="steps"><li>Ouvrir le portail</li><li>Télécharger le XML</li><li>Le déposer ici</li></ol></section>
 <div class="drop" id="drop">
   <div class="up"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></div><p class="dt">Glisse tes E-COC ici</p><p class="ds">Fichiers .xml, un ou plusieurs à la fois</p>
   <button id="pick" type="button">Choisir des fichiers</button>
@@ -281,21 +281,6 @@ function readFiles(files){
 }
 
 
-var vinIn=$("vin"),go=$("go"),msg=$("msg"),VIN=/^[A-HJ-NPR-Z0-9]{17}$/;
-function cur(){return vinIn.value.replace(/\s+/g,"").toUpperCase()}
-vinIn.addEventListener("input",function(){var v=cur();msg.className="msg";
-  if(!v){msg.textContent="";return}
-  if(VIN.test(v)){msg.className="msg ok";msg.textContent="VIN valide (17 caractères)."}
-  else{msg.className="msg bad";msg.textContent=v.length+"/17 caractères. Un VIN n’a ni I, ni O, ni Q."}});
-vinIn.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go.click()}});
-go.addEventListener("click",function(e){
-  var v=cur();
-  if(!v)return;
-  if(!VIN.test(v)){e.preventDefault();msg.className="msg bad";msg.textContent="Ce VIN n’est pas valide : 17 caractères, sans I, O ni Q.";return}
-  var ok=function(){msg.className="msg ok";msg.textContent="VIN copié : colle-le dans la recherche du portail."};
-  var ko=function(){msg.className="msg ok";msg.textContent="Copie automatique impossible : sélectionne le VIN ci-dessus et copie-le (Ctrl+C)."};
-  try{navigator.clipboard.writeText(v).then(ok,ko)}catch(x){ko()}
-});
 var drop=$("drop");
 $("pick").addEventListener("click",function(){$("file").click()});
 $("file").addEventListener("change",function(e){readFiles(e.target.files);e.target.value=""});
