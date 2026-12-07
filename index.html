@@ -92,6 +92,32 @@ h3 em{font:600 13px Manrope,system-ui,sans-serif;color:var(--mute);font-style:no
 button.del{padding:3px 10px;font-size:13px;color:var(--red);border-color:var(--red)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f1f33;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+#loginp{max-width:520px;margin:0 auto 14px}
+#hl .pane{margin:0 0 12px}
+#hl>.tw{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:8px 18px}
+.rhd,.pane,.k{min-width:0}
+@media (max-width:560px){
+ main{padding:0 12px 40px}.hero .in{padding:18px 12px 108px}
+ .rhd{padding:16px}.mk{font-size:24px}.pane{padding:4px 14px 14px}
+ .sf select{width:100%}
+}
+@media (min-width:900px){
+ body{font-size:17px}
+ .hero .in,main{max-width:1280px;padding-left:32px;padding-right:32px}
+ .hero .in{padding-bottom:124px}
+ .hero h1{max-width:24ch}
+ .hero .sub{max-width:72ch;font-size:18px}
+ .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .tools .find,.tools .drop{margin:0}
+ .tools .drop{display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .keys{grid-template-columns:repeat(4,1fr);gap:16px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
+ .pane.ann{grid-column:span 2}
+ .pane.full{grid-column:1/-1}
+ .pane.ann.full{grid-column:span 2}
+ .rhd{padding:24px}
+}
+@media (min-width:1500px){main,.hero .in{max-width:1400px}}
 </style>
 </head>
 <body>
@@ -100,11 +126,12 @@ button.del{padding:3px 10px;font-size:13px;color:var(--red);border-color:var(--r
 <section id="loginp" class="find" hidden><h2>Connexion</h2><p>Connecte-toi avec le compte créé pour toi.</p><form class="lf" id="lf"><input id="em" type="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail" required><input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe" required><button type="submit">Se connecter</button></form><div class="msg" id="lm" role="status"></div></section>
 <nav class="tabs" id="tabs" hidden><button type="button" id="t1" class="on">Lire un E-COC</button><button type="button" id="t2">Historique</button></nav>
 <div id="readp">
-<section class="find"><h2>Chercher un véhicule par VIN</h2><p>Saisis le VIN : il est copié, puis le portail officiel du ministère s’ouvre dans un nouvel onglet.</p><div class="sf"><input id="vin" type="text" maxlength="25" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Numéro de châssis (17 caractères)" aria-label="Numéro de châssis (VIN)"><a id="go" class="btn" href="https://certif-vehicule.transports.gouv.fr/" target="_blank" rel="noopener noreferrer">Chercher sur le portail</a></div><div class="msg" id="msg" role="status"></div><ol class="steps"><li>Saisir le VIN</li><li>Le coller sur le portail</li><li>Télécharger le XML</li><li>Le déposer ici</li></ol></section>
+<div class="tools"><section class="find"><h2>Chercher un véhicule par VIN</h2><p>Saisis le VIN : il est copié, puis le portail officiel du ministère s’ouvre dans un nouvel onglet.</p><div class="sf"><input id="vin" type="text" maxlength="25" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Numéro de châssis (VIN)" aria-label="Numéro de châssis (VIN)"><a id="go" class="btn" href="https://certif-vehicule.transports.gouv.fr/" target="_blank" rel="noopener noreferrer">Chercher sur le portail</a></div><div class="msg" id="msg" role="status"></div><ol class="steps"><li>Saisir le VIN</li><li>Le coller sur le portail</li><li>Télécharger le XML</li><li>Le déposer ici</li></ol></section>
 <div class="drop" id="drop">
   <div class="up"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></div><p class="dt">Glisse tes E-COC ici</p><p class="ds">Fichiers .xml, un ou plusieurs à la fois</p>
   <button id="pick" type="button">Choisir des fichiers</button>
   <input id="file" type="file" accept=".xml,text/xml,application/xml" multiple hidden>
+</div>
 </div>
 <div class="bar" id="bar" hidden>
   <button id="clear" type="button" class="alt">Tout effacer</button>
